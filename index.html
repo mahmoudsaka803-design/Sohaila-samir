@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year سهيلة 2027 ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #230612 0%, #0d0207 55%, #050002 100%);
+      color: #fff6f0;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    canvas#fireworks {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hidden { display: none !important; }
+
+    .screen {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== 1. شاشة الباسوورد ===== */
+    .lock-card {
+      width: 100%;
+      max-width: 370px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 215, 130, 0.3);
+      backdrop-filter: blur(18px);
+      border-radius: 28px;
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+    .lock-icon {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 12px rgba(255, 200, 90, 0.5));
+    }
+    .lock-card h2 {
+      font-size: 1.5rem;
+      color: #ffe2a8;
+      margin-bottom: 6px;
+    }
+    .lock-card p {
+      font-size: 0.92rem;
+      color: #e6c7c9;
+      margin-bottom: 22px;
+    }
+    .pass-input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 215, 130, 0.45);
+      background: rgba(0, 0, 0, 0.45);
+      color: #ffe2a8;
+      font-size: 1.4rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 8px;
+      outline: none;
+      margin-bottom: 14px;
+    }
+    .pass-input:focus {
+      border-color: #ffd166;
+      box-shadow: 0 0 18px rgba(255, 209, 102, 0.28);
+    }
+    .pass-error {
+      color: #ff6b81;
+      font-size: 0.85rem;
+      min-height: 22px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    /* أزرار عامة */
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 30px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #ffe29f 0%, #ffa94d 50%, #d4891e 100%);
+      color: #240a0e;
+      box-shadow: 0 10px 25px rgba(255, 179, 71, 0.35);
+    }
+    .btn-gold:active { transform: scale(0.95); }
+    .btn-dark {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffe5df;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* ===== 2. شاشة العد التنازلي ===== */
+    .countdown-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 7vw, 3.2rem);
+      color: #ffe29f;
+      text-shadow: 0 0 25px rgba(255, 210, 120, 0.45);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .countdown-sub {
+      color: #f3c8cd;
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      width: 100%;
+      max-width: 440px;
+      margin-bottom: 30px;
+    }
+    .time-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 130, 0.3);
+      border-radius: 20px;
+      padding: 16px 8px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+    .time-num {
+      font-size: clamp(1.6rem, 6vw, 2.2rem);
+      font-weight: 900;
+      color: #ffe29f;
+      line-height: 1.1;
+    }
+    .time-label {
+      font-size: 0.78rem;
+      color: #e2bfc3;
+      margin-top: 4px;
+    }
+    .preview-link {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: rgba(255, 226, 159, 0.65);
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    /* ===== 3. شاشة Happy New Year + الظرف ===== */
+    .hny-header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+    .hny-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.1rem, 8vw, 3.6rem);
+      background: linear-gradient(135deg, #fff6d1, #ffcf6d, #ff8f8f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 20px rgba(255, 190, 90, 0.35));
+    }
+    .hny-header .her-name {
+      font-size: clamp(1.5rem, 6vw, 2.2rem);
+      font-weight: 900;
+      color: #ffd6dc;
+      margin-top: 4px;
+    }
+
+    .envelope-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .envelope-wrap:hover { transform: scale(1.04); }
+    .envelope {
+      position: relative;
+      width: 260px;
+      height: 170px;
+      background: linear-gradient(145deg, #9e1129, #6e0819);
+      border-radius: 10px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(180, 20, 48, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .envelope::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-left: 130px solid transparent;
+      border-right: 130px solid transparent;
+      border-top: 95px solid #b81430;
+      z-index: 2;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+    }
+    .wax-seal {
+      position: relative;
+      z-index: 3;
+      margin-top: 22px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffe6a3, #d6962a 65%, #9c630c);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.5), inset 0 2px 6px rgba(255,255,255,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #4f0915;
+      animation: pulseSeal 2s infinite;
+    }
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .tap-hint {
+      margin-top: 16px;
+      font-size: 0.98rem;
+      color: #ffe29f;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== 4. الجواب ===== */
+    .letter-paper {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      background: #fbf3e4;
+      color: #36131c;
+      border-radius: 18px;
+      padding: 36px 26px 30px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+      border: 2px solid #e2c799;
+      line-height: 2;
+      font-size: 1.05rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .ribbon {
+      position: absolute;
+      top: -14px;
+      right: 26px;
+      font-size: 2.2rem;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
+    }
+    .letter-text p {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.7s ease;
+      margin-bottom: 10px;
+    }
+    .letter-text p.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .letter-sign {
+      margin-top: 18px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #9e1129;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    .letter-sign.show { opacity: 1; }
+
+    /* ===== 5. حبل النور وصور البولارويد ===== */
+    .memories-header {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .memories-header h2 {
+      font-size: 1.7rem;
+      color: #ffe29f;
+      margin-bottom: 4px;
+    }
+    .memories-header p {
+      font-size: 0.9rem;
+      color: #e6c3c8;
+    }
+
+    .string-line-wrap {
+      position: relative;
+      width: 100%;
+      overflow-x: auto;
+      padding: 34px 20px 30px;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    .string-line-wrap::-webkit-scrollbar { display: none; }
+
+    .fairy-wire {
+      position: absolute;
+      top: 44px;
+      left: 0;
+      width: max-content;
+      min-width: 3400px;
+      height: 3px;
+      background: #4f3b26;
+      box-shadow: 0 0 12px rgba(255, 220, 130, 0.4);
+      z-index: 1;
+    }
+
+    .polaroid-track {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: 28px;
+      width: max-content;
+      padding: 0 24px;
+    }
+
+    .polaroid {
+      position: relative;
+      flex: 0 0 235px;
+      background: #fffdf9;
+      color: #2c1017;
+      padding: 12px 12px 20px;
+      border-radius: 6px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65);
+      transform-origin: top center;
+      transition: transform 0.3s ease;
+    }
+    .polaroid:nth-child(odd) { transform: rotate(-3deg); }
+    .polaroid:nth-child(even) { transform: rotate(3deg); }
+    .polaroid:hover { transform: rotate(0deg) scale(1.05); z-index: 5; }
+
+    /* المشبك واللمبة */
+    .clip {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 26px;
+      background: #c99a5c;
+      border-radius: 3px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+    .bulb {
+      position: absolute;
+      top: -22px;
+      right: -14px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ffe9a3;
+      box-shadow: 0 0 12px 5px rgba(255, 220, 120, 0.75);
+      animation: twinkle 1.8s infinite alternate;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.55; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1.15); }
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 3px;
+      display: block;
+      background: #1a0c10;
+    }
+    .polaroid-cap {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #6b1526;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* ===== 6. السؤال الأخير ===== */
+    .final-card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 130, 0.35);
+      backdrop-filter: blur(18px);
+      border-radius: 28px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+    .final-card h2 {
+      font-size: 1.75rem;
+      color: #ffe29f;
+      margin-bottom: 10px;
+    }
+    .funny-msg {
+      min-height: 28px;
+      font-size: 0.95rem;
+      color: #ff99ac;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .choice-area {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      min-height: 110px;
+    }
+    #maybe-btn {
+      transition: transform 0.2s ease, opacity 0.3s ease;
+    }
+    .celebrate-box {
+      margin-top: 16px;
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(255, 226, 159, 0.12);
+      border: 1px dashed #ffe29f;
+      color: #fff6d1;
+      font-size: 1.08rem;
+      line-height: 1.9;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="fireworks"></canvas>
+
+  <!-- 1. شاشة الباسوورد -->
+  <section id="screen-lock" class="screen">
+    <div class="lock-card">
+      <div class="lock-icon">🔐</div>
+      <h2>مفاجأة خاصة جداً</h2>
+      <p>اكتبي الباسوورد عشان تفتحي هديتك يا سهيلة ✨</p>
+      <input id="pass-input" class="pass-input" type="password" inputmode="numeric" placeholder="•••" maxlength="6" />
+      <div id="pass-error" class="pass-error"></div>
+      <button class="btn btn-gold" onclick="checkPassword()">افتحي المفاجأة 💛</button>
+    </div>
+  </section>
+
+  <!-- 2. شاشة العد التنازلي -->
+  <section id="screen-countdown" class="screen hidden">
+    <h1 class="countdown-title">Counting Down to 2027</h1>
+    <p class="countdown-sub">كل ثانية بتعدي بتقربني من سنة جديدة معاكي يا سهيلة ✨</p>
+    <div class="timer-grid">
+      <div class="time-box"><div id="t-days" class="time-num">00</div><div class="time-label">يوم</div></div>
+      <div class="time-box"><div id="t-hours" class="time-num">00</div><div class="time-label">ساعة</div></div>
+      <div class="time-box"><div id="t-mins" class="time-num">00</div><div class="time-label">دقيقة</div></div>
+      <div class="time-box"><div id="t-secs" class="time-num">00</div><div class="time-label">ثانية</div></div>
+    </div>
+    <button class="preview-link" onclick="startNewYear()">تشغيل العرض فوراً ✨</button>
+  </section>
+
+  <!-- 3. شاشة Happy New Year والظرف -->
+  <section id="screen-envelope" class="screen hidden">
+    <div class="hny-header">
+      <h1>Happy New Year 2027</h1>
+      <div class="her-name">سهيلة ✨❤️</div>
+    </div>
+    <div class="envelope-wrap" onclick="openLetter()">
+      <div class="envelope">
+        <div class="wax-seal">💌</div>
+      </div>
+      <div class="tap-hint">دوس على الظرف 👆</div>
+    </div>
+  </section>
+
+  <!-- 4. شاشة الجواب -->
+  <section id="screen-letter" class="screen hidden">
+    <div class="letter-paper">
+      <div class="ribbon">🎀</div>
+      <div class="letter-text" id="letter-lines">
+        <p>كل سنة وإنتِ طيبة يا سهيلة، وأحلى حاجة حصلت في حياتي.</p>
+        <p>سنة عدّت ولسه وجودك هو اللي بيهوّن كل الأيام ويخلّي للضحكة طعم تاني.</p>
+        <p>أتمنى 2027 تبقى سنة خير وفرح علينا، وكل أحلامك تتحقق وإحنا سوا.</p>
+        <p>ربنا يديمك ليا نعمة وسند وونس في كل وقت يا أغلى الناس.</p>
+      </div>
+      <div class="letter-sign" id="letter-sign">— سمير ❤️</div>
+    </div>
+    <button class="btn btn-gold" style="margin-top: 26px;" onclick="showMemories()">شوفي ذكرياتنا سوا 📸✨</button>
+  </section>
+
+  <!-- 5. حبل النور وصور البولارويد -->
+  <section id="screen-memories" class="screen hidden">
+    <div class="memories-header">
+      <h2>أحلى لحظاتنا سوا ✨</h2>
+      <p>اسحبي الصور يمين وشمال</p>
+    </div>
+
+    <div class="string-line-wrap" id="string-wrap">
+      <div class="fairy-wire"></div>
+      <div class="polaroid-track" id="polaroid-track"></div>
+    </div>
+
+    <button class="btn btn-gold" style="margin-top: 10px;" onclick="showFinal()">سؤال أخير ليكي 😌💛</button>
+  </section>
+
+  <!-- 6. السؤال الأخير -->
+  <section id="screen-final" class="screen hidden">
+    <div class="final-card">
+      <h2>نكمّل 2027 سوا؟ ✨</h2>
+      <div id="funny-msg" class="funny-msg"></div>
+      <div class="choice-area" id="choice-area">
+        <button class="btn btn-gold" onclick="sayYes()">أكيد طبعاً 💛</button>
+        <button id="maybe-btn" class="btn btn-dark" onclick="runAway()" onmouseover="runAway()">هفكر</button>
+      </div>
+      <div id="celebrate-box" class="celebrate-box hidden">
+        كنت متأكد يا سهيلة! 🥰<br>
+        كل سنة وإنتِ في قلبي ومعايا دايماً يا رب.<br>
+        <strong>2027 هتبقى أحلى بيكي — سمير 💛✨</strong>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const PASS = "231";
+    const TARGET_DATE = new Date("2027-01-01T00:00:00").getTime();
+
+    const memories = [
+      { img: "https://i.postimg.cc/44zN1t1G/1e330946-d80d-4de6-a504-eda26d24bfac.jpg", cap: "أجمل صدفة في حياتي كلها ❤️" },
+      { img: "https://i.postimg.cc/Fzgrs5KV/332e0190-725e-48a4-bb7c-da57e191abcc.jpg", cap: "ضحكتك بتنوّر دنيتي دايماً ✨" },
+      { img: "https://i.postimg.cc/yxX1Y4N2/36de832e-63d9-4e1b-88b7-52f0ccf5fe90.jpg", cap: "معاكي كل لحظة بتتحول لذكرى حلوة" },
+      { img: "https://i.postimg.cc/PfmrMZMx/4298325c-87b4-4564-849e-5fbffddff5d1.jpg", cap: "إنتِ الأمان والونس يا سهيلة 💛" },
+      { img: "https://i.postimg.cc/ZnFbKtqQ/577d3d69-1452-4082-a7c2-20b45fb0353e.jpg", cap: "كل يوم معاكي بيعدي أحلى من اللي قبله" },
+      { img: "https://i.postimg.cc/BbGZ0QJH/6d0ecb97-e755-49b4-b625-64097fa9d887.jpg", cap: "مفيش حد في الدنيا يعوّض مكانك" },
+      { img: "https://i.postimg.cc/2yFk8R5F/737f2d24-b0ad-4697-bf8b-cb5bcd7eda03.jpg", cap: "عيونك فيها راحة ما تتوصفش ✨" },
+      { img: "https://i.postimg.cc/0jdk2RNG/8474814f-3247-41bf-be08-2b9986d0e53a.jpg", cap: "ربنا يخليكي ليا وما يحرمنيش منك" },
+      { img: "https://i.postimg.cc/9XGFBTBX/c4eb025b-a213-481a-b3c9-e307073f854c.jpg", cap: "أحلى تفاصيل يومي بتبدأ بيكي ❤️" },
+      { img: "https://i.postimg.cc/zvSzXZfj/c99f9411-4a69-486a-bb62-2530dcf96321.jpg", cap: "حبّي ليكي بيكبر كل يوم أكتر" },
+      { img: "https://i.postimg.cc/NF7sfq0z/f80c1471-a916-42b2-a1bf-0237c2c70de2.jpg", cap: "دايماً في قلبي وأقرب حد لروحي" },
+      { img: "https://i.postimg.cc/VsjLFMFz/fd9186dd-9860-4a74-b204-06f6cdd57968.jpg", cap: "ولسه السنين الجاية كلها أحلى بيكي 💛" }
+    ];
+
+    // تعبئة صور البولارويد
+    const track = document.getElementById("polaroid-track");
+    memories.forEach(m => {
+      const card = document.createElement("div");
+      card.className = "polaroid";
+      card.innerHTML = `
+        <div class="clip"></div>
+        <div class="bulb"></div>
+        <img src="${m.img}" alt="memory" loading="lazy">
+        <div class="polaroid-cap">${m.cap}</div>
+      `;
+      track.appendChild(card);
+    });
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+    }
+
+    // 1. الباسوورد
+    function checkPassword() {
+      const val = document.getElementById("pass-input").value.trim();
+      const err = document.getElementById("pass-error");
+      if (val === PASS) {
+        err.textContent = "";
+        showScreen("screen-countdown");
+        startTimer();
+      } else {
+        err.textContent = "الباسوورد غلط.. جربي تاني يا سهيلة 😌";
+      }
+    }
+    document.getElementById("pass-input").addEventListener("keydown", e => {
+      if (e.key === "Enter") checkPassword();
+    });
+
+    // 2. العد التنازلي
+    let timerInterval;
+    function startTimer() {
+      function tick() {
+        const diff = TARGET_DATE - Date.now();
+        if (diff <= 0) {
+          clearInterval(timerInterval);
+          startNewYear();
+          return;
+        }
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+        document.getElementById("t-days").textContent = String(d).padStart(2, "0");
+        document.getElementById("t-hours").textContent = String(h).padStart(2, "0");
+        document.getElementById("t-mins").textContent = String(m).padStart(2, "0");
+        document.getElementById("t-secs").textContent = String(s).padStart(2, "0");
+      }
+      tick();
+      timerInterval = setInterval(tick, 1000);
+    }
+
+    // 3. بداية رأس السنة والألعاب النارية
+    let fireworksOn = false;
+    function startNewYear() {
+      clearInterval(timerInterval);
+      showScreen("screen-envelope");
+      if (!fireworksOn) {
+        fireworksOn = true;
+        launchFireworks();
+      }
+    }
+
+    // 4. فتح الجواب
+    function openLetter() {
+      showScreen("screen-letter");
+      const lines = document.querySelectorAll("#letter-lines p");
+      lines.forEach((p, idx) => {
+        setTimeout(() => p.classList.add("show"), 500 * (idx + 1));
+      });
+      setTimeout(() => {
+        document.getElementById("letter-sign").classList.add("show");
+      }, 500 * (lines.length + 1));
+    }
+
+    // 5. الذكريات
+    function showMemories() {
+      showScreen("screen-memories");
+    }
+
+    // 6. السؤال الأخير
+    function showFinal() {
+      showScreen("screen-final");
+    }
+
+    const funnyTexts = [
+      "مفيش تفكير في الموضوع ده 😂",
+      "الزرار ده في إجازة رأس السنة ✨",
+      "حاولي تاني.. برضه لأ 😌",
+      "خلاص.. الزرار استقال!"
+    ];
+    let runCount = 0;
+    function runAway() {
+      const btn = document.getElementById("maybe-btn");
+      const msg = document.getElementById("funny-msg");
+      msg.textContent = funnyTexts[Math.min(runCount, funnyTexts.length - 1)];
+      runCount++;
+      if (runCount >= 4) {
+        btn.style.opacity = "0";
+        btn.style.pointerEvents = "none";
+      } else {
+        const x = (Math.random() - 0.5) * 180;
+        const y = (Math.random() - 0.5) * 110;
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+      }
+    }
+
+    function sayYes() {
+      document.getElementById("choice-area").classList.add("hidden");
+      document.getElementById("funny-msg").textContent = "";
+      document.getElementById("celebrate-box").classList.remove("hidden");
+      for (let i = 0; i < 6; i++) setTimeout(spawnBurst, i * 250);
+    }
+
+    // ===== الألعاب النارية (Canvas) =====
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function spawnBurst() {
+      const cx = Math.random() * canvas.width;
+      const cy = Math.random() * canvas.height * 0.55;
+      const colors = ["#ffe29f", "#ff6b81", "#ffd166", "#fff6f0", "#ff99ac"];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 36; i++) {
+        const angle = (Math.PI * 2 * i) / 36;
+        const speed = Math.random() * 3.8 + 1.5;
+        particles.push({
+          x: cx, y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color
+        });
+      }
+    }
+
+    function launchFireworks() {
+      setInterval(spawnBurst, 950);
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p, idx) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.04;
+          p.alpha -= 0.014;
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+          if (p.alpha <= 0) particles.splice(idx, 1);
+        });
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+  </script>
+</body>
+</html>
